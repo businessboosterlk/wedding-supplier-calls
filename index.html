@@ -23,8 +23,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 button,a.btn,label.btn,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
 :focus-visible{outline:3px solid #b9650f;outline-offset:2px}
 header{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
-header div{display:flex;align-items:center;gap:8px;min-height:58px;max-width:1180px;margin:0 auto}
-header h1{font-size:19px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header div{display:grid;grid-template-columns:76px minmax(0,1fr) 76px;align-items:center;gap:8px;min-height:58px;max-width:1180px;margin:0 auto}
+header h1{font-size:19px;text-align:center;grid-column:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header img{display:none}
+header button[hidden]{display:block;visibility:hidden}
+#home{grid-column:3}#back{grid-column:1;grid-row:1}#title,#home{grid-row:1}
 header button{background:transparent;border:1px solid #7d948c;color:#fff;border-radius:10px;min-height:44px;padding:0 14px}
 main{padding:14px max(14px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));max-width:720px;margin:0 auto}
 h2{font-size:24px;line-height:1.2;margin:4px 0 8px}
@@ -85,6 +88,9 @@ aside{display:none}
  aside .btn{min-height:46px}
  main{max-width:none;margin:0;width:100%;padding-left:0;padding-right:0}
  .phone-only{display:none}
+ header div{grid-template-columns:28px 76px minmax(0,1fr) 104px}
+ header img{display:block;grid-column:1;grid-row:1}
+ #back{grid-column:2}header h1{grid-column:3;text-align:left}#home{grid-column:4}
  .narrow{max-width:680px}
  .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
  .two>div:first-child{position:sticky;top:72px;max-height:calc(100vh - 80px);overflow:auto}
@@ -95,7 +101,7 @@ aside{display:none}
 </style>
 </head>
 <body>
-<header><div><button type="button" id="back" hidden>Back</button><h1 id="title">Supplier calls</h1><button type="button" id="home" hidden>Home</button></div></header>
+<header><div><img src="icon.png" alt="" width="28" height="28"><button type="button" id="back" hidden>Back</button><h1 id="title">Supplier calls</h1><button type="button" id="home" hidden>Home</button></div></header>
 <div class="wrap"><aside id="side" aria-label="Menu"></aside><main id="app"><noscript>This page needs JavaScript switched on.</noscript></main></div>
 <script>
 "use strict";
